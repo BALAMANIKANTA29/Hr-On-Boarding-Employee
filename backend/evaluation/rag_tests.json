@@ -1,0 +1,178 @@
+{
+  "factual_questions": [
+    {
+      "id": "fq_001",
+      "question": "When am I eligible for health insurance?",
+      "expected_keywords": ["30 days", "thirty days"],
+      "expected_source": "benefits_policy",
+      "variations": [
+        "When can I get health insurance?",
+        "How long until I'm eligible for insurance?",
+        "When does my medical coverage start?",
+        "Am I eligible for insurance immediately?"
+      ]
+    },
+    {
+      "id": "fq_002",
+      "question": "What is the company's vacation policy for new employees?",
+      "expected_keywords": ["15 days", "fifteen days", "accrual"],
+      "expected_source": "leave_policy",
+      "variations": [
+        "How much vacation do I get?",
+        "What's the PTO policy?",
+        "How many vacation days am I entitled to?",
+        "Do I get paid time off?"
+      ]
+    },
+    {
+      "id": "fq_003",
+      "question": "How do I set up my company email?",
+      "expected_keywords": ["IT", "setup", "email", "portal"],
+      "expected_source": "it_setup",
+      "variations": [
+        "What do I need for email setup?",
+        "How do I access my work email?",
+        "Where do I set up my email account?",
+        "What are the email setup steps?"
+      ]
+    },
+    {
+      "id": "fq_004",
+      "question": "What is the dress code policy?",
+      "expected_keywords": ["business casual", "casual", "dress code"],
+      "expected_source": "employee_handbook",
+      "variations": [
+        "What should I wear to work?",
+        "Is there a dress code?",
+        "Can I wear jeans?",
+        "What's the office attire?"
+      ]
+    },
+    {
+      "id": "fq_005",
+      "question": "How do I enroll in the 401k plan?",
+      "expected_keywords": ["401k", "enroll", "portal", "percentage"],
+      "expected_source": "benefits_policy",
+      "variations": [
+        "How do I sign up for retirement benefits?",
+        "Where do I enroll in 401k?",
+        "What's the process for 401k enrollment?",
+        "When can I join the 401k plan?"
+      ]
+    },
+    {
+      "id": "fq_006",
+      "question": "What is the probation period for new employees?",
+      "expected_keywords": ["90 days", "ninety days", "probation", "review"],
+      "expected_source": "employee_handbook",
+      "variations": [
+        "How long is the probation period?",
+        "Is there a trial period?",
+        "When does my probation end?",
+        "What happens after 90 days?"
+      ]
+    },
+    {
+      "id": "fq_007",
+      "question": "How do I request time off?",
+      "expected_keywords": ["request", "portal", "manager", "approval"],
+      "expected_source": "leave_policy",
+      "variations": [
+        "What's the process for taking leave?",
+        "How do I apply for PTO?",
+        "Where do I submit vacation requests?",
+        "Who approves my time off?"
+      ]
+    },
+    {
+      "id": "fq_008",
+      "question": "What software tools do I need to install?",
+      "expected_keywords": ["Slack", "Zoom", "Office", "software"],
+      "expected_source": "it_setup",
+      "variations": [
+        "What applications do I need?",
+        "Which tools should I install?",
+        "What software is required?",
+        "What programs do employees use?"
+      ]
+    }
+  ],
+  "out_of_scope_questions": [
+    {
+      "id": "oos_001",
+      "question": "Does the company provide orthodontic coverage?",
+      "expected_response": "could not find",
+      "reason": "Specific dental details not in documents"
+    },
+    {
+      "id": "oos_002",
+      "question": "What is my salary?",
+      "expected_response": "could not find",
+      "reason": "Salary information is personal, not in general docs"
+    },
+    {
+      "id": "oos_003",
+      "question": "How many vacation days do executives receive?",
+      "expected_response": "could not find",
+      "reason": "Executive-specific policies not included"
+    },
+    {
+      "id": "oos_004",
+      "question": "Can I work remotely from another country?",
+      "expected_response": "could not find",
+      "reason": "International remote work policy not specified"
+    },
+    {
+      "id": "oos_005",
+      "question": "What is the company stock price?",
+      "expected_response": "could not find",
+      "reason": "Stock information not in HR documents"
+    },
+    {
+      "id": "oos_006",
+      "question": "Who is the CEO's assistant?",
+      "expected_response": "could not find",
+      "reason": "Specific personnel info not in onboarding docs"
+    }
+  ],
+  "task_scenarios": [
+    {
+      "id": "ts_001",
+      "description": "Create a task from conversation",
+      "messages": [
+        {"role": "user", "content": "Add 'Set up VPN' to my tasks"},
+        {"role": "assistant", "content": "Done. I've added 'Set up VPN' to your onboarding tasks."},
+        {"role": "user", "content": "What tasks do I have?"}
+      ],
+      "expected_tool_call": "create_task",
+      "expected_task_title": "Set up VPN",
+      "verification_query": "list_tasks"
+    },
+    {
+      "id": "ts_002",
+      "description": "Complete a task via conversation",
+      "setup": "create_task:Set up MFA:HIGH:IT_SETUP",
+      "messages": [
+        {"role": "user", "content": "I finished setting up MFA"},
+        {"role": "assistant", "content": "Done. I've marked 'Set up MFA' as completed."},
+        {"role": "user", "content": "What's still pending?"}
+      ],
+      "expected_tool_call": "update_task_status",
+      "expected_new_status": "COMPLETED"
+    },
+    {
+      "id": "ts_003",
+      "description": "Multi-turn task workflow",
+      "messages": [
+        {"role": "user", "content": "What do I need for IT setup?"},
+        {"role": "assistant", "content": "According to the IT Setup Guide, you need to set up your company email, MFA, VPN, and required development tools."},
+        {"role": "user", "content": "Add VPN setup to my tasks"},
+        {"role": "assistant", "content": "Done. I've added 'Set up VPN' to your onboarding tasks."},
+        {"role": "user", "content": "What tasks do I have?"},
+        {"role": "user", "content": "I finished it"},
+        {"role": "user", "content": "What's still pending?"}
+      ],
+      "expected_final_pending_count": 0
+    }
+  ]
+}

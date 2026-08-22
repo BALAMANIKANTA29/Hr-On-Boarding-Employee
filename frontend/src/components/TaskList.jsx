@@ -9,8 +9,8 @@ const TaskList = forwardRef(({ isOpen }, ref) => {
   const fetchTasks = useCallback(async () => {
     try {
       const data = await taskApi.listTasks({});
-      setTasks(data.tasks);
-      setCounts(data.counts);
+      setTasks(data?.tasks || []);
+      setCounts(data?.counts || {});
     } catch (err) {
       console.error('Failed to fetch tasks:', err);
     }

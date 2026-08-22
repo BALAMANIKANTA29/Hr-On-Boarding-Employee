@@ -1,5 +1,7 @@
 # HR Onboarding AI Assistant
 
+![App Screenshot](screenshot.png)
+
 An AI-powered HR onboarding assistant with **hybrid RAG** (BM25 + Vector Search + Cross-Encoder Reranking), **task management**, and a conversational LLM agent.
 
 ---
